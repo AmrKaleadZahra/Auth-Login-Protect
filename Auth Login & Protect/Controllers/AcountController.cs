@@ -1,8 +1,9 @@
-﻿using Auth_Login___Protect.DTOs;
+﻿using Auth_Login___Protect.BI;
+using Auth_Login___Protect.DTOs;
+using Auth_Login___Protect.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Auth_Login___Protect.BI;
-using Auth_Login___Protect.Interfaces;
 
 namespace Auth_Login___Protect.Controllers
 {
@@ -91,6 +92,14 @@ namespace Auth_Login___Protect.Controllers
             }
         }
 
-        
+        [Authorize]
+        [HttpPost("logout")]
+        public IActionResult Logout()
+        {
+            return Ok(new
+            {
+                message = "Logout successful. Remove the access token from the client."
+            });
+        }
     }
 }
