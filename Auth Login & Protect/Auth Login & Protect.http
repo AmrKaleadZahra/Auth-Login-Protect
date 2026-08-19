@@ -1,0 +1,6 @@
+@Auth_Login___Protect_HostAddress = http://localhost:5191
+
+GET {{Auth_Login___Protect_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
